@@ -1,0 +1,44 @@
+trading:
+  pairs:
+    - BTC/USD
+    - ETH/USD
+  timeframe: 1s  # Base timeframe for checks
+
+simulation:
+  initial_capital: 100.0
+  fee_rate: 0.002  # 0.2%
+  slippage_factor: 0.5  # Simple model: slippage = k * (size / depth)
+  latency_ms: 50
+  tick_size: 0.1  # For price rounding (approx for crypto)
+
+signals:
+  window_sizes:
+    microprice: 10  # Seconds
+    vpin: 60       # Seconds (simplified bucket)
+  weights:
+    i_book: 0.4
+    i_trade: 0.3
+    microprice: 0.3
+  thresholds:
+    entry: 0.25
+    exit: 0.1
+  decay: 0.9  # Exponential decay for weighted book
+
+regimes:
+  thresholds:
+    volatility_high: 0.02
+    spread_wide: 0.0005
+    depth_low: 10000.0
+  multipliers:
+    ideal: 1.0
+    normal: 0.7
+    toxic: 0.3
+    stress: 0.0
+
+risk:
+  max_drawdown: 0.04  # 4%
+  position_sizing:
+    base_risk: 0.15  # Kelly fraction or fixed risk %
+    max_position_usd: 50.0
+  stop_loss_mult: 1.5  # 1.5 * TP distance
+  take_profit_spreads: 2.0  # Target 2-3 spreads
